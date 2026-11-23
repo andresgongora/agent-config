@@ -13,6 +13,7 @@ Each module contains source-specific query patterns, preference order, and rejec
 | `academic-papers.md` | original papers, citations, formal specs, benchmarks |
 | `chinese-tech.md` | Chinese-market hardware, Chinese-only docs, Chinese-dominant communities |
 | `github-debug.md` | known bugs, exact errors, version breakage, workarounds, maintainer trail |
+| `searxng-verticals.md` | jobs, people/talent, shopping, reviews, 3D models, packages, code hosts, forums, Reddit; SearXNG `!bang` engines and `site:` patterns. |
 | `stackoverflow.md` | programming Q&A, API usage, syntax, standard-library behavior |
 
 ## Selection rules

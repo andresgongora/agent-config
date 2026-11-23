@@ -43,7 +43,7 @@ After completion, with no explicit output contract and a material outcome (chang
   - `🟡` remaining risk or gap.
   - `🔴` error, refusal, or unfeasible step.
   - `❓` unresolved question or open user choice.
-- Optional evidence or explanation: nested bullet list under the point, indented 3 spaces, no nested dashboard points.
+- Optional evidence or explanation: nested quote under the point, indented 3 spaces, no nested dashboard points.
 - Passed checks: don't report.
 - End with meaningful ≤3 `➡️` next steps.
 
@@ -51,8 +51,10 @@ Example:
 
 ```
 🔴 Build fails in module X
-   - nix flake check: undefined option foo
+   > nix flake check: undefined option foo
 🟢 Tone reduced to separate bullets
 ❓ Keep precedence line or drop it?
+   > This line was historically needed to support the custom build script,
+   > but is no longer needed after commit abc123.
 ➡️ Run `nix build .#checks.x86_64-linux.statix -L`
 ```
