@@ -8,8 +8,22 @@ source: "Adapted from [No AI slop skill](https://github.com/realrossmanngroup/no
 
 ## Rule 1: No emdashes
 
-The character is banned. Use a semicolon, a period, a comma, or restructure.
+Do not use the em dash in prose (emails, letters, stories, articles, paragraphs). Count only the character or a substitute used as a dash. Use a period, comma, colon, semicolon, or parentheses, or restructure.
 
+Banned forms:
+
+- Em dash `—` (U+2014), also typed as `&mdash;`, `&#8212;`, `\u2014`, `\textemdash`, or `---` where Markdown, Pandoc, or LaTeX converts it.
+- Double hyphen `--`, which many editors convert to an em dash.
+- En dash `–` (U+2013, `&ndash;`) or hyphen `-` with a space on each side, used in place of an em dash: "fast – and free", "fast - and free".
+- Horizontal bar `―` (U+2015) and two-em dash `⸺` (U+2E3A).
+
+Exceptions:
+
+- Ranges use an unspaced en dash: "1914–1918", "AD 400–600", "pp. 12–19", "Madrid–Lisbon route".
+- Keep the character inside quotations, titles, names, or other wording fixed by source material.
+- At most one em dash per piece, only when no other punctuation or restructure keeps the meaning, such as an abrupt break in dialogue: "I thought you said—".
+
+- WRONG: "The policy — which affected millions — was later reversed".
 - WRONG: "The policy -- which affected millions -- was later reversed".
 - RIGHT: "The policy affected millions of devices. The company reversed it in December 2017".
 

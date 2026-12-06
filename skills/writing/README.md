@@ -65,6 +65,9 @@ core idea per paragraph. This structure serves both skimmers and linear readers.
   requested draft markers for missing material.
 - Keep `patterns-to-minimize.md` short and conditional. Do not turn it into an exhaustive style
   guide.
+- Add a new hard ban as a rule in `no-ai-slop.md`, with its banned forms, exceptions, and a WRONG
+  and RIGHT example. `SKILL.md` already makes those rules override softer references and checks
+  them before output, so the agent files need no change.
 
 <!------------------------------------------------------------------------------------------------->
 ## See also

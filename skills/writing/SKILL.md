@@ -70,7 +70,7 @@ Use claim, mechanism, reality:
 ### Style
 
 - **Quotes**: use `"`, not `“` + `”`. Period goes outside quotes unless part of quoted material.
-- Comply with `references/no-ai-slop.md`.
+- `references/no-ai-slop.md` rules are mandatory, not skippable guidelines. Break one only under an exception that rule lists. If another reference treats the same pattern more softly (habit, frequency, consistency), the `no-ai-slop.md` rule wins.
 
 ### Special cases
 
@@ -103,6 +103,7 @@ If user explicitly signals the message targets a reader with limited proficiency
 - [ ] Purpose, key action/decision, and conclusion are clear.
 - [ ] Claims have support proportionate to stakes; facts, names, dates, links, quotations, and numbers are accurate.
 - [ ] No unsupported material detail or unrequested placeholder remains.
+- [ ] Scan the final text for every `references/no-ai-slop.md` rule, including each banned form it lists; nothing remains outside a listed exception.
 - [ ] STE100-like compliance where applicable: directive text is precise and unambiguous.
 - [ ] Each substantive body paragraph has at least 3 sentences, excluding exceptions; no paragraph padding or fragmented one-idea flow.
 - [ ] Tone fits the audience and consequences.
