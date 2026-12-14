@@ -3,25 +3,32 @@ import { homedir } from "os";
 import { join } from "path";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
 
-const ALIAS_FILE = join(homedir(), ".config", "opencode", "model-aliases.json");
+// Same config root as the installer.
+const CONFIG_DIR = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "opencode");
+const ALIAS_FILE = join(CONFIG_DIR, "model-aliases.json");
 
 function ensureConfigFile(): void {
-  const dir = join(homedir(), ".config", "opencode");
-  if (!existsSync(dir)) {
-    mkdirSync(dir, { recursive: true });
+  if (!existsSync(CONFIG_DIR)) {
+    mkdirSync(CONFIG_DIR, { recursive: true });
   }
   if (!existsSync(ALIAS_FILE)) {
     writeFileSync(ALIAS_FILE, "{}");
   }
 }
 
+// Throws on unreadable or invalid JSON so a broken file is never overwritten by writeAliases.
 function readAliases(): Record<string, string> {
   ensureConfigFile();
+  let parsed: unknown;
   try {
-    return JSON.parse(readFileSync(ALIAS_FILE, "utf-8"));
-  } catch {
-    return {};
+    parsed = JSON.parse(readFileSync(ALIAS_FILE, "utf-8"));
+  } catch (err) {
+    throw new Error(`cannot read ${ALIAS_FILE}: ${(err as Error).message}`);
   }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error(`${ALIAS_FILE} must contain a JSON object`);
+  }
+  return parsed as Record<string, string>;
 }
 
 function writeAliases(aliases: Record<string, string>): void {
@@ -66,6 +73,14 @@ function resolveConfigAliases(config: Config): void {
 export { ensureConfigFile, readAliases, writeAliases, resolveAlias, resolveConfigAliases, handleAliasCommand };
 
 function handleAliasCommand(args: string): string {
+  try {
+    return runAliasCommand(args);
+  } catch (err) {
+    return `Error: ${(err as Error).message}. Fix the file by hand; nothing was written.`;
+  }
+}
+
+function runAliasCommand(args: string): string {
   const parts = args.trim().split(/\s+/);
   const subcommand = parts[0] || "help";
 
@@ -140,7 +155,14 @@ export const aliasPlugin: Plugin = async ({ client }) => {
         description: "Manage model aliases (list, set, delete)",
       };
 
-      resolveConfigAliases(opencodeConfig);
+      try {
+        resolveConfigAliases(opencodeConfig);
+      } catch (err) {
+        // Aliases stay unresolved; log instead of failing OpenCode startup.
+        await client.app.log({
+          body: { service: "opencode-model-alias", level: "error", message: (err as Error).message },
+        });
+      }
     },
     "command.execute.before": async (input, output: any) => {
       if (input.command === "alias") {
