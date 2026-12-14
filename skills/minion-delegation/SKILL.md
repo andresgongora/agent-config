@@ -24,13 +24,15 @@ Choose by needed evidence and authority, not convenience.
 
 ## Rules
 
-- Spawn a minion for each bounded, independent step that matches a delegation row. Calling thread owns integration and final judgment.
-- Give target, outcome, scope, and authoritative context. Omit only irrelevant fields.
+- Delegate only separable steps that match a delegation row and return a compact result.
+- Work inline when a few tool calls finish the step.
+- Use the cheapest model that can do the step. Minion missing: use a generic worker on the cheapest model. Model not settable: work inline.
+- Brief once: target, outcome, scope, authoritative context. Re-briefing repeats the worker's start-up cost.
 - Choose smallest worker whose authority and output complete next step.
 - Treat minion output as evidence, not a replacement for inspection, validation, or user-facing explanation.
 - Pass only results, targets, and constraints next worker needs.
 - Calling thread owns integration: after any minion edit, inspect the diff and run relevant validation before a later worker.
-- Parallel minions only on non-overlapping tasks. Spawned as multiple task calls in one message, then aggregate before choosing the next worker.
+- Parallel minions only for independent tasks that each justify a worker. Spawn them in one message; aggregate before the next worker.
 
 ### Delegation prompt
 
@@ -90,7 +92,7 @@ Every minion returns `**status**`, `**gap**` (in-scope work not done), and `**is
 ### minion-reviewer
 
 - **What**: read-only defect check of one supplied diff or one bounded file. Returns severity-tagged verified findings plus any in-scope area left unreviewed.
-- **When**: default after every `@minion-builder` edit, once main has inspected the diff and run validation.
+- **When**: after a `@minion-builder` logic edit, once main has inspected the diff and run validation. Skip typo, rename, comment, and format-only edits.
 - **How**: supply the diff or file, the review focus, and whether nits are wanted.
 - **Not when**: design rationale, alternatives, or broad architecture opinion are wanted. Empty findings are a valid result, and no finding is an approval.
 
@@ -113,14 +115,9 @@ Every minion returns `**status**`, `**gap**` (in-scope work not done), and `**is
 ### Locate, fix, verify
 
 Direct workflow for bounded operations:
-1. `@minion-investigator` returns sites for a focused question. Spawn multiple investigators when investigation is broad (different angles: defs vs callers vs tests). Aggregate in main thread.
+1. `@minion-investigator` returns sites for a focused question. Use parallel investigators only for a wide search (eg: defs, callers, tests across a large area). Aggregate in main thread.
 2. Main thread selects one or two known edit sites and gives `@minion-builder` an exact prompt. Dispatch multiple independent edits in parallel if they do not overlap.
-3. Give the resulting diff to `@minion-reviewer`.
-
-### Parallel investigation
-
-When investigation is broad:
-- Spawn multiple `@minion-investigator` calls in one message with different angles (eg: defs vs callers vs tests). Aggregate in main thread.
+3. Give the resulting diff to `@minion-reviewer` after a logic edit.
 
 ### Single-shot edit
 

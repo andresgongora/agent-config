@@ -45,7 +45,7 @@ Substantive paragraphs normally include:
 2. Body: develop it with reason, evidence, mechanism, or example. Any length.
 3. Closing: state conclusion, consequence, or resulting action. If needed, introduce next paragraph's idea.
 
-- Substantive body paragraphs (main prose) have at least 3 sentences; Fewer sentences = missing function.
+- Substantive body paragraphs (main prose) have at least 3 sentences; fewer sentences = missing function. Fix a short paragraph by completing its idea or merging it with a neighbor, never with filler.
 - Keep one idea per paragraph. A new paragraph must add distinct information or change reader need; merge together one that only restates or continues its predecessor.
 - Headings, salutations, sign-offs, captions, list items, supplied quotations, standalone directives, transitions, and short correspondence may be shorter.
 
@@ -87,7 +87,7 @@ If user explicitly signals the message targets a reader with limited proficiency
 2. Collect context. Inventory purpose, audience, facts, decisions, constraints, sources, and material unknowns; ensure claims and figurative wording preserve literal meaning.
 3. Settle unknowns. If material unknowns exist, ask one concise batch of questions. Update the inventory from the reply, or apply `## Boundaries` if the user cannot answer. If the reply creates material unknowns, repeat the question batch.
 4. Write draft. Write or rework prose within the granted scope.
-5. Delegate review: send current draft to the writing-reviewer subagent. Afterwards, revise the draft from returned text or findings.
+5. Review. If this context has read every file in `references/` (e.g., `patterns-to-minimize.md`), self-review as a separate pass against each reference rule. Otherwise delegate review of the draft to a dedicated writing agent that loads all references; revise from its returned text or findings.
 6. Validation: Check the final draft against applicable rules, patterns, boundaries, and validation checklist.
 7. Output: Return finished prose without process narration; warn only about retained `[confirm: ...]` placeholders.
 

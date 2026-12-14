@@ -50,11 +50,10 @@ clean-context read-only evaluation before ship, then re-verification.
   frontmatter.
 - **Non-triggers are a last resort, and the bar is behavioural, not theoretical.** List a
   neighbouring artifact as a non-trigger only when it is a genuine alternative and the mistake would
-  recur — a frequent near-miss, or a needless double-load. Rationale: an earlier phrasing keyed only
-  on "credible overlap" and produced false exclusions in practice; artifacts that legitimately
-  co-load (completion gates, checklists, parent routers) got named as non-triggers, which suppresses
-  correct behaviour, and boundaries already declared by the other artifact got restated, giving two
-  copies to drift apart. Sharper positive scope usually beats a negative clause for the same words.
+  recur — a frequent near-miss, or a needless double-load. Naming artifacts that legitimately
+  co-load (completion gates, checklists, parent routers) as non-triggers suppresses correct
+  behaviour, and restating a boundary the other artifact already declares gives two copies to drift
+  apart. Sharper positive scope usually beats a negative clause for the same words.
 - **Simplicity over specificity.** A rule should be plain enough to read correctly on first pass,
   not pre-loaded with every edge case. An edge case earns its own bullet only once it actually
   arises. Does not license vagueness where exactness is required: schema fields, literal tokens,
@@ -90,7 +89,7 @@ clean-context read-only evaluation before ship, then re-verification.
   beside `SKILL.md`. Do not create an empty `scripts/` directory for a Markdown-only skill.
 - **Reject-first discipline still applies.** This skill is authoring guidance, not a license to add.
   Check duplicates, evaluate whether an existing artifact can be extended instead.
-- **Split trigger (2026-08-06 consolidation decision).** This skill stays one file covering all four
+- **Split trigger.** This skill stays one file covering all four
   forms. Revisit a split only when `SKILL.md` exceeds ~400 lines, OR any single form section exceeds
   ~120 lines, OR a fifth file form arrives with rules sharing nothing with the existing four. Below
   those thresholds a split is bloat: it multiplies always-loaded routing surfaces and forces

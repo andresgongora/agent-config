@@ -132,20 +132,15 @@ Permission maps resolve last match. Agents place broad `bash: "*": deny` or `ask
 `web-search.md` coordinates non-trivial online research.
 
 - Searches and fetches multiple sources, using bounded parallel branch fanout when useful.
-- Delegation gate is deliberately direct-search-biased: fanout requires all three ordered checks (angles known before searching, angles independent, reading expensive). Plural sources alone no longer justify fanout.
+- Delegation gate is deliberately direct-search-biased: fanout requires all three ordered checks (angles known before searching, angles independent, reading expensive).
 - Returns a compact `## Findings` report.
 - Does not perform local-file work or implementation.
 
 ## Writing
 
-`writing.md` is a chat-first agent for drafting and revising human-directed prose; `mode: all` lets it run as primary or subagent.
+`writing.md` drafts, revises, and reviews human-directed prose; `mode: all` lets it run as primary or subagent.
 
-- Uses supplied facts, asks for missing material context, and applies writing rules plus references.
+- Loads the `writing` skill and all its references once. Draft mode asks for missing context, writes, then self-reviews in a separate pass. Review mode takes a finished draft from another agent and returns corrections or revised text with reasons, without asking questions.
+- Absorbed the former `writing-reviewer` subagent (2026-12). The split existed to keep the heavy references (~60 KB) out of non-writing contexts, but the dedicated agent then loaded them twice: once itself, once in the reviewer. Now agents that only load the skill still delegate review, and this agent never does. Trade-off: a writing-agent draft no longer gets an independent fresh-context review.
+- Runs on `POOL_MID`: one model now does both drafting and rule-heavy review.
 - Does not research, inspect local files, or handle code, configuration, structured data, or AI-directed text.
-
-## Writing Reviewer
-
-`writing-reviewer.md` is a read-only subagent for final review of supplied reader-facing prose.
-
-- Returns corrections or a revised text with reasons, or reports a bounded limitation.
-- Does not ask questions, research, edit files, or delegate.

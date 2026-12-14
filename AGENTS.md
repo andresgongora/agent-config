@@ -6,28 +6,26 @@ Repo-local routing and boundaries for this agent ecosystem. Narrows `deploy/AGEN
 
 - **Purpose**: portable AI-agent rules, skills, subagents, commands, plugins, and durable knowledge; optimize quality against context cost.
 - **Runtime entry**: `deploy/AGENTS.md` — deployed cross-project rules.
-- **Layout**: `skills/<name>/SKILL.md` LLM workflows · `agents/` workers · `commands/` slash commands · `deploy/` runtime rules · `plugins/` JS/TS · `.agent/` durable knowledge · `spikes/` gitignored disabled artifacts, never load.
+- `spikes/`: gitignored disabled artifacts, never load.
 
 ## Directives
 
 - Before authoring or auditing skills, agents, primary definitions, or commands: load owning artifact workflow.
 - Before touching `AGENTS.md`: load AGENTS-maintenance workflow; reject first.
-- Before writing or restructuring `.agent/` docs: load owning documentation workflow. `.agent/logbook/` entries use the repository logbook workflow, not durable-document admission.
-- For major repository work, load the repository logbook workflow before the first material action; update its entry at each material outcome and before final response unless `.agent/logbook/` writes are unauthorized.
+- Before writing or restructuring `.agent/` docs: load owning documentation workflow.
 - Structural artifact change → check for dead refs before completion.
 
 ## Access Level
 
 - Whole repo: read + write.
 - Deploy wiring (whatever the maintainer uses to symlink / copy this repo into their AI-agent client's config dir) lives outside this repo: read only, ask before edit.
-- Any protected paths in the parent repo (e.g. secrets): NO access (inherited from parent `AGENTS.md`).
+- Any protected paths in the parent repo (e.g. `secrets/`): NO access; path refs only.
 
 ## Rules
 
 ### Admission
 
 - Persistent artifact or rule must be concrete, durable, non-overlapping, and reference only existing artifacts. Default no; bloat is failure.
-- Logbook entries are an explicit exception: retain major-task process evidence even when redundant or temporary; do not apply durable-document admission.
 - Replace or extend overlap; delete an obsolete replacement now.
 - Skill: search `skills/`; routing lives in precise `SKILL.md` frontmatter description. Agent/command: check name collision. Doc: absorb into existing doc when possible.
 
@@ -51,4 +49,3 @@ Repo-local routing and boundaries for this agent ecosystem. Narrows `deploy/AGEN
 
 - Keep `deploy/AGENTS.md` lean; do not repeat routing already expressed by skill frontmatter.
 - Keep repo policy client-neutral; client/Nix deployment wiring is outside this repo.
-- Parent `nixos/secrets/*`: read only.

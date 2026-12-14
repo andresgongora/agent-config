@@ -151,8 +151,7 @@ isolated from main context.
 | `@qa-tester`               | Runs one supplied skill against one supplied prompt and returns raw output in a status envelope        | Parallel behavior tests for two agent skills                           |
 | `@qa-judge`                | Judges two tester outputs against their shared prompt                                                  | Selecting the better result after parallel skill tests                 |
 | `@web-search`              | Multi-page online research coordinator; returns `## Findings`                                          | Non-trivial research needing multiple sources                          |
-| `@writing`                 | Chat-first drafting and revision of human-directed prose                                               | Emails, correspondence, announcements, articles, reports, and copy     |
-| `@writing-reviewer`        | Read-only final prose review; returns corrections or revised text with reasons                         | Review a completed reader-facing draft                                 |
+| `@writing`                 | Drafting, revision, and review of human-directed prose; returns corrections when reviewing a draft     | Emails, correspondence, announcements, articles, reports, and copy     |
 
 ### Commands
 
@@ -178,7 +177,7 @@ agents/                 Primary and subagent definitions, one file each.
 skills/                 Skills loadable on demand.
   <name>/SKILL.md       LLM-facing instructions.
   <name>/README.md      Human maintainer notes.
-.agent/                 AI working memory: plans, frontier, progress, bugs, notes.
+.agent/                 AI working memory: plans, progress, bugs, notes.
 plugins/                Client-specific plugins (e.g. JS).
 commands/               Slash-commands.
 ```

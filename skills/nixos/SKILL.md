@@ -15,6 +15,7 @@ Symptom → command. No Nix theory. Unblock, do not mutate system state.
 - Config change: validate by building. `switch`/`boot`/`test` only on explicit user request.
 - Search option and package names; never guess them.
 - Append `--show-trace` to any failing Nix eval/build.
+- Flake eval sees git submodules as empty unless `flake.nix` sets `inputs.self.submodules = true;`.
 - Dry-run (`--dry-run`) is costly (time, disk); never run speculatively or "just to check." Run it only when no other way verifies correctness (e.g. distinguishing between candidate fixes). Otherwise propose it as a next step and let the user decide.
 
 ## Troubleshooting

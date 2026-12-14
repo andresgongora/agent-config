@@ -1,6 +1,6 @@
 # minion-delegation
 
-Decision guide. Load before summoning a `minion-*` subagent; bounded work defaults to delegation.
+Decision guide. Load before summoning a `minion-*` subagent; bounded work is delegated when it pays for the worker's start-up.
 
 ## What it does
 
@@ -20,7 +20,9 @@ Seven subagents:
 | `minion-vestige-hunter` | Post-rework cleanup | Stale comments, ghost steps, superseded wording |
 | `minion-repomaster` | Git and repository operations | Many Git commands or large Git output that would burn main context |
 
-Use a general exploration or review capability when you want prose, architecture commentary, or rationale. Use main thread directly for one-line answers, user decisions, scope discovery, tests, builds, installs, external research, or unclear/risky work; delegate other standalone bounded work by default. Summon `minion-master` after a planning milestone becomes a complete mission package.
+Use a general exploration or review capability when you want prose, architecture commentary, or rationale. Use main thread directly for one-line answers, user decisions, scope discovery, tests, builds, installs, external research, or unclear/risky work; delegate other standalone bounded work when it is separable and returns a compact result. Summon `minion-master` after a planning milestone becomes a complete mission package.
+
+Minions are meant to be very cheap: OpenCode pins them to the `MINION` alias in `model-aliases.json`. Current Claude models delegate readily, and each worker re-reads context and returns a report the caller must read, so the skill gates spawning on payoff instead of mandating it, sends review only to logic changes, and falls back to inline work when the harness cannot run a worker on a light model (Claude Code has no `minion-*` agents and its generic subagent inherits the main model). Basis: Anthropic's prompt-audit guidance on standing delegation mandates (https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md).
 
 This skill is a decision guide, not a slash command. It activates before summoning any minion: bounded code locating, editing, linting, diff review, cleanup, and frozen-mission execution.
 
@@ -39,7 +41,7 @@ Locate → fix → verify (most common):
 
 Cleanup after a change: hand the touched area to `minion-vestige-hunter` once the change lands.
 
-Parallel scout: spawn 2-3 `minion-investigator` calls in one message with different angles (defs, callers, tests). Aggregate in main.
+Parallel scout, for a wide search only: spawn 2-3 `minion-investigator` calls in one message with different angles (defs, callers, tests). Aggregate in main.
 
 ## Maintainer constraints
 

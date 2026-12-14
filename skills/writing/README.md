@@ -63,6 +63,7 @@ core idea per paragraph. This structure serves both skimmers and linear readers.
   scope.
 - Preserve supplied facts in examples. Use questions, omission, narrowed claims, judgments, or
   requested draft markers for missing material.
+- The 3-sentence minimum for substantive paragraphs is a deliberate style choice, not an audit defect. Keep it; fix short paragraphs by completing or merging ideas, not padding.
 - Keep `patterns-to-minimize.md` short and conditional. Do not turn it into an exhaustive style
   guide.
 - Add a new hard ban as a rule in `no-ai-slop.md`, with its banned forms, exceptions, and a WRONG
@@ -75,7 +76,6 @@ core idea per paragraph. This structure serves both skimmers and linear readers.
 
 - [`SKILL.md`](./SKILL.md)
 - [`../../agents/writing.md`](../../agents/writing.md)
-- [`../../agents/writing-reviewer.md`](../../agents/writing-reviewer.md)
 
 [ai-slop-detector-source]: https://github.com/FeedHive/ai-slop-detector/tree/main
 [asd-ste100-source]: https://github.com/woosal1337/blog/tree/main/videos/ep01-the-cure-for-ai-slop/asd-ste100
