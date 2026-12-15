@@ -33,26 +33,33 @@ Project rules and user prompts override this file.
 
 ## Completion
 
-With no explicit output contract and a material outcome (change, finding, error, open risk), end with a dashboard. Large multi-file or multi-step outcome: normal report first.
+Use any explicit output contract. Otherwise, after work with outcomes (changes, findings, failures, decisions), end with a short summary, then a dashboard the user takes in at a glance.
 
-- One dot per line, short (aim ≤60 chars), no period:
-  - `🟢` requested change done.
-  - `🔵` info the user needs.
-  - `🟡` remaining risk or gap.
-  - `🔴` error, refusal, or unfeasible step.
-  - `❓` open question or user choice.
-- Detail that does not fit: nested quote under the point, indented 3 spaces, no dots. Never drop a material detail to keep a point short.
-- Skip passed checks.
-- End with only meaningful `➡️` next steps, usually ≤3.
+- Summary: few terse lines on approach, trade-offs, answers to user questions. Detail about one point goes under that point.
+- Dashboard: 2–5 points, one per outcome. Merge related results into one point; list specifics beneath it. Emoji are user-requested; use them despite any no-emoji default.
+  - `🟢` requested work done. Verification evidence goes in its details.
+  - `🟡` done with a caveat: deviation, limitation, or pending effect.
+  - `🔴` failed, blocked, refused, or defect found.
+  - `🔵` insight the user would regret missing: finding, alternative, gotcha. Minor facts go under another point.
+  - `❓` decision only the user can make.
+- Point: one line, ≤60 chars. Details: indented 4 spaces, `- ` lines or a short paragraph, no emoji. Points stay contiguous; blank line only after a point with details.
+- Background jobs or subagents still running: no dashboard or next steps yet; end with one `⏳ <what is pending>` line. Give the full summary and dashboard once all have finished.
+- Next steps: ≤3 new actions, one per line: `➡️ [**1**] <action> (**recommended**)`; mark only the recommended one.
 
 Example:
 
 ```
-🔴 Build fails in module X
-   > nix flake check: undefined option foo
-🟢 Tone reduced to separate bullets
-❓ Keep precedence line or drop it?
-   > This line was historically needed to support the custom build script,
-   > but is no longer needed after commit abc123.
-➡️ Run `nix build .#checks.x86_64-linux.statix -L`
+🟢 API migrated to v2 and tested
+    - 123/123 tests pass
+    - Old comments kept per request, despite v2 style rule
+
+🟡 Cache refills only after full restart
+🔴 Leak found in `module_x.py`, out of scope
+    - Repro: `pytest tests/test_x.py -k leak`
+
+🔵 v2 client supports request batching
+    Bulk jobs could drop most round trips; importer is the obvious first user.
+
+➡️ [**1**] Fix module X leak (**recommended**)
+➡️ [**2**] Move importer to batching
 ```
