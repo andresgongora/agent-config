@@ -18,6 +18,10 @@ Reusable multi-step fixes (currently: extracting and launching an AppImage under
 script under `scripts/`, referenced by relative path from the entry that needs them. That keeps the
 shell logic out of the entry text, where it would otherwise be copy-pasted per app.
 
+"Test a config without activating it" is a how-to, not a policy: it records the commands and the
+pitfalls for agents that already decided to test, and does not ask them to. `templates/vm-test.nix` is
+a complete, runnable two-machine test to copy and edit.
+
 The repo section is deliberately thin. `~/.nix/AGENTS.md` already owns placement, style, lint,
 format and deploy rules, and it loads automatically when working there; repeating any of it here
 would only create two sources that drift apart.
@@ -57,6 +61,7 @@ are conceptual rather than blocking.
   writing them in.
 - A fix needing more than a couple commands, and reusable across apps, belongs in `scripts/`.
   Reference it by relative path; do not inline a growing shell block in the entry.
+- After editing `templates/vm-test.nix`, set `repo` and run it once; it must exit 0 as shipped.
 - If it grows past a screen or two, move rare debugging material out of the skill instead of
   fattening it.
 

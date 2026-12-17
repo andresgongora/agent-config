@@ -1,6 +1,6 @@
 ---
 name: nixos
-description: "Ready-to-run  NixOS commands: missing CLI tool, prebuilt binary failing with missing shared library or dynamic linker, package/option lookup, non-activating rebuild validation. Load when work touches NixOS/Nix (flake, pkgs, home-manager) or command fails and environment is NixOS (e.g. /etc/os-release ID=nixos)."
+description: "Ready-to-run  NixOS commands: missing CLI tool, prebuilt binary failing with missing shared library or dynamic linker, package/option lookup, config validation without activation, VM runtime tests. Load when work touches NixOS/Nix (flake, pkgs, home-manager) or command fails and environment is NixOS (e.g. /etc/os-release ID=nixos)."
 ---
 
 Symptom → command. No Nix theory. Unblock, do not mutate system state.
@@ -53,6 +53,28 @@ Load FHS environment if: `error while loading shared libraries`, missing interpr
 
 - Run: `nix flake show --json | jq -r '.nixosConfigurations | keys[]'`.
 - Alternative: list `<nix-repo>/nixos/hosts/*.nix`, then inspect `config.system.hostName` attribute in each file.
+
+### Test a config without activating it
+
+Local, seconds; nothing is activated:
+
+- All hosts evaluate: `nix flake check --no-build`.
+- One option value: `nix eval .#nixosConfigurations.HOST.config.OPTION` (`--json` or `--raw` as needed).
+- One generated unit, then read it: `nix build --no-link --print-out-paths '.#nixosConfigurations.HOST.config.systemd.units."NAME.service".unit'`.
+- All generated `/etc` files, then read `OUT/etc/PATH`: `nix build --no-link --print-out-paths .#nixosConfigurations.HOST.config.system.build.etc`.
+
+Runtime behavior, in a throwaway VM (minutes; needs `/dev/kvm`, no root):
+
+1. Copy `templates/vm-test.nix` to a temp dir. Set `repo`, `imports`, node config, and `testScript` (Python).
+2. Run: `nix build --impure --no-link -L -f vm-test.nix > vm.log 2>&1; echo $?`. Exit 0 = all assertions passed.
+3. Read results: `grep -nE 'RESULT|!!!|rror' vm.log`. `!!!` lines hold the failed step and traceback.
+
+- Import only the module under test, not the whole host: hardware, disks, and secrets do not exist in the VM.
+- Replace secrets and external services (mail, APIs) with stubs, e.g. `pkgs.writeShellScript`. The VM has no internet.
+- Machine methods: `succeed(cmd)`, `fail(cmd)`, `execute(cmd)` → `(status, output)`, `wait_for_unit(unit)`, `wait_until_succeeds(cmd, timeout=s)`, `shutdown()`.
+- Oneshot units turn inactive when done: wait for their effect, not with `wait_for_unit`.
+- Stubs and units have a minimal `PATH`: use store paths, e.g. `${pkgs.coreutils}/bin/sleep`.
+- A passed test is cached: an unchanged rerun exits 0 without running.
 
 ### Deployment wants unexpected local builds
 
